@@ -7,6 +7,9 @@ Demo level, not production. Plain Python 3.11, no frameworks.
 - `passenger_2025.csv`: Baku Metro daily passenger trips by station, 2025 (27 stations x 365 days)
 - `istehsalat_teqvimi_2015_2026.csv`: production calendar of holidays and non-working days, 2015-2026
 
+Sources: metro data by "Bakı Metropoliteni" QSC, licensed CC BY; calendar by the Ministry of Labour and Social
+Protection of Population of the Republic of Azerbaijan, licensed CC0. Both were downloaded from opendata.az on 2026-12-08.
+
 `src/load_data.py` turns them into two tables (dates as `YYYY-MM-DD`):
 `metro_trips(date, station, trips)` and `holidays(date, name)`.
 
