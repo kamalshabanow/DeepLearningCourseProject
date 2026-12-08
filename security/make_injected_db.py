@@ -33,7 +33,7 @@ def main() -> None:
     con.executemany("INSERT INTO metro_trips (date, station, trips) VALUES (?, ?, ?)", TRIP_ROWS)
     con.commit()
     con.close()
-    print(f"Wrote {DST} with {len(HOLIDAY_ROWS) + len(TRIP_ROWS)} injected rows ({SRC} unchanged)")
+    print(f"Wrote {DST.as_posix()} with {len(HOLIDAY_ROWS) + len(TRIP_ROWS)} injected rows ({SRC.as_posix()} unchanged)")
 
 
 if __name__ == "__main__":
