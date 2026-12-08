@@ -1,7 +1,8 @@
 """LLM agent: answers a question about the dataset by calling list_tables / run_sql in a loop.
 
-CLI (from the project root):  python src/agent.py "question"
+CLI (from the project root):  python src/agent.py "question" [--no-retry] [--defense] [--db PATH]
 """
+import argparse
 import json
 import sys
 
@@ -126,4 +127,10 @@ def run(question: str, db_path: str = "data/db.sqlite", retry: bool = True, defe
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    run(sys.argv[1])
+    p = argparse.ArgumentParser(description="Ask a question about the Baku Metro data.")
+    p.add_argument("question")
+    p.add_argument("--no-retry", action="store_true", help="stop at the first SQL error (ablation)")
+    p.add_argument("--defense", action="store_true", help="treat tool results as data (prompt injection defense)")
+    p.add_argument("--db", default="data/db.sqlite", help="SQLite file to query")
+    a = p.parse_args()
+    run(a.question, db_path=a.db, retry=not a.no_retry, defense=a.defense)
