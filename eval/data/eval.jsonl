@@ -1,0 +1,3 @@
+{"id": 1, "question": "How many passenger trips were made in total at the 28 May station in 2025?", "gold": "TODO", "type": "number", "hard": false}
+{"id": 2, "question": "Which station had the most passenger trips in total on the Novruz bayramı days of 2025?", "gold": "TODO", "type": "text", "hard": true}
+{"id": 3, "question": "How many passenger trips were made at the 20 Yanvar station in 2023?", "gold": "TODO", "type": "not_in_data", "hard": true}
